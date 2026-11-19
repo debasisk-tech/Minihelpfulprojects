@@ -73,32 +73,60 @@ def initialize_session_state():
 
 initialize_session_state()
 
+# Check available environment keys
+env_openai = get_openai_api_key()
+env_gemini = get_gemini_api_key()
+
 # ---------------------------------------------------------
 # SIDEBAR: Configuration & Credentials
 # ---------------------------------------------------------
 with st.sidebar:
     st.header("⚙️ Model & Credentials")
 
+    # If Gemini key is set, prioritize Google Gemini
+    provider_options = ["Google Gemini", "OpenAI"] if env_gemini else ["OpenAI", "Google Gemini"]
+
     provider = st.selectbox(
         "AI Provider:",
-        options=["OpenAI", "Google Gemini"],
+        options=provider_options,
         index=0,
-        help="Select OpenAI (gpt-4o-mini) as required by project, or Google Gemini as an alternative.",
+        help="Select Google Gemini or OpenAI to power the data reasoning agent.",
     )
 
-    if provider == "OpenAI":
-        env_key = get_openai_api_key()
-        # NEVER pre-populate the input box with real keys from .env to avoid browser DOM exposure
+    if provider == "Google Gemini":
+        custom_key = st.text_input(
+            "Gemini API Key (Optional Override)",
+            value="",
+            type="password",
+            placeholder="Loaded securely from .env" if env_gemini else "Enter your Gemini key",
+            help="Your .env key is used automatically on the server. Enter a key here only if you wish to override it.",
+        )
+        api_key_to_use = custom_key.strip() if custom_key and custom_key.strip() else env_gemini
+
+        if env_gemini and not custom_key.strip():
+            st.success("Gemini Key loaded securely from .env", icon="🔒")
+        elif custom_key.strip():
+            st.info("Using session key override", icon="🔑")
+        else:
+            st.warning("No Gemini key detected in .env or input", icon="⚠️")
+
+        model_choice = st.selectbox(
+            "Model:",
+            options=["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash"],
+            index=0,
+            help="gemini-3.1-flash-lite offers high speed and reliability for tabular analysis.",
+        )
+    else:
         custom_key = st.text_input(
             "OpenAI API Key (Optional Override)",
             value="",
             type="password",
-            placeholder="Loaded securely from .env" if env_key else "Enter your OpenAI key",
+            placeholder="Loaded securely from .env" if env_openai else "Enter your OpenAI key",
             help="Your .env key is used automatically on the server. Enter a key here only if you wish to override it.",
         )
-        api_key_to_use = custom_key.strip() if custom_key and custom_key.strip() else env_key
-        
-        if env_key and not custom_key.strip():
+        api_key_to_use = custom_key.strip() if custom_key and custom_key.strip() else env_openai
+
+        if env_openai and not custom_key.strip():
             st.success("OpenAI Key loaded securely from .env", icon="🔒")
         elif custom_key.strip():
             st.info("Using session key override", icon="🔑")
@@ -108,30 +136,6 @@ with st.sidebar:
         model_choice = st.selectbox(
             "Model:",
             options=["gpt-4o-mini", "gpt-4o"],
-            index=0,
-        )
-    else:
-        env_key = get_gemini_api_key()
-        # NEVER pre-populate the input box with real keys from .env to avoid browser DOM exposure
-        custom_key = st.text_input(
-            "Gemini API Key (Optional Override)",
-            value="",
-            type="password",
-            placeholder="Loaded securely from .env" if env_key else "Enter your Gemini key",
-            help="Your .env key is used automatically on the server. Enter a key here only if you wish to override it.",
-        )
-        api_key_to_use = custom_key.strip() if custom_key and custom_key.strip() else env_key
-
-        if env_key and not custom_key.strip():
-            st.success("Gemini Key loaded securely from .env", icon="🔒")
-        elif custom_key.strip():
-            st.info("Using session key override", icon="🔑")
-        else:
-            st.warning("No Gemini key detected in .env or input", icon="⚠️")
-
-        model_choice = st.selectbox(
-            "Model:",
-            options=["gemini-1.5-flash", "gemini-2.0-flash-exp", "gemini-1.5-pro"],
             index=0,
         )
 

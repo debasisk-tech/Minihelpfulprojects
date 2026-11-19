@@ -20,7 +20,6 @@ from src.agent.faq_agent import create_faq_agent, ask_faq_agent
 
 def run_cli_loop():
     """Run interactive terminal chat loop over pre-packaged CSV datasets."""
-    # Check for available keys
     openai_key = get_openai_api_key()
     gemini_key = get_gemini_api_key()
 
@@ -29,9 +28,15 @@ def run_cli_loop():
         print("Please configure at least one API key in .env.")
         sys.exit(1)
 
-    provider = "openai" if openai_key else "gemini"
-    api_key = openai_key if openai_key else gemini_key
-    model_name = DEFAULT_OPENAI_MODEL if provider == "openai" else DEFAULT_GEMINI_MODEL
+    # Prefer Gemini if available, or fall back to OpenAI
+    if gemini_key:
+        provider = "gemini"
+        api_key = gemini_key
+        model_name = DEFAULT_GEMINI_MODEL
+    else:
+        provider = "openai"
+        api_key = openai_key
+        model_name = DEFAULT_OPENAI_MODEL
 
     print("\nLoading pre-packaged datasets from data/...")
     datasets = load_default_datasets()
@@ -56,7 +61,7 @@ def run_cli_loop():
         sys.exit(1)
 
     print("\n" + "=" * 55)
-    print("🤖 Hello Agent is ready! (Type 'exit' or 'q' to quit)")
+    print(f"🤖 Hello Agent ({provider.upper()}) is ready! (Type 'exit' or 'q' to quit)")
     print("=" * 55 + "\n")
 
     while True:

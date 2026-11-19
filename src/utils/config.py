@@ -21,6 +21,6 @@ def get_gemini_api_key(override_key: str | None = None) -> str | None:
 
 
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
-DEFAULT_GEMINI_MODEL = "gemini-1.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_TEMPERATURE = 0.0
 FALLBACK_NOT_FOUND_MESSAGE = "I could not find this information in the uploaded files."
