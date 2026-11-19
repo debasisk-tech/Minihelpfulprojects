@@ -1,0 +1,7 @@
+# Core dependencies for MiniHelloagent
+python-dotenv>=1.0.0
+pandas>=2.0.0
+
+# Optional / Future dependencies (to be finalized during planning):
+# google-genai
+# pydantic
