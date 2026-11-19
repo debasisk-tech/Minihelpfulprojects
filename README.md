@@ -51,46 +51,33 @@ MiniHelloagent/
 
 ## 🚀 Quick Start
 
-### 1. Set Up Environment & Install Dependencies
-
-```powershell
-# Create virtual environment (if not already created)
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# Install requirements
-pip install -r requirements.txt
-```
-
-### 2. Configure Credentials in `.env`
+### 1. Configure Credentials in `.env`
 
 Edit [.env](file:///C:/Users/khunt/Desktop/PYTHON_IK/IK_projects_self/MiniHelloagent/.env):
 ```ini
 OPENAI_API_KEY=your_openai_api_key_here
-# Optional alternative provider:
+# Or Google Gemini key as an alternative:
 # GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-### 3. Launch the Streamlit Web Application
+### 2. Launch the Streamlit Web Application
 
+To run Streamlit using the Python interpreter in your activated environment:
 ```powershell
-.\.venv\Scripts\streamlit.exe run src/app.py
+python -m streamlit run src/app.py
 ```
-Or simply:
-```powershell
-.\.venv\Scripts\python.exe src/main.py
-```
+*(Alternatively, simply run `python src/main.py` which will launch the Streamlit server for you.)*
 
-### 4. Or Run in Interactive Terminal CLI Mode
+### 3. Run in Interactive Terminal CLI Mode
 
 ```powershell
-.\.venv\Scripts\python.exe src/main.py --cli
+python src/main.py --cli
 ```
 
-### 5. Run Automated Tests
+### 4. Run Automated Tests
 
 ```powershell
-.\.venv\Scripts\pytest.exe
+python -m pytest
 ```
 
 ---
