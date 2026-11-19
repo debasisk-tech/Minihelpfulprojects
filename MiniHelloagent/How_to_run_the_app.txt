@@ -1,0 +1,13 @@
+# Running MiniHelloagent
+
+From the repository root, first navigate into this project's folder:
+cd MiniHelloagent
+
+1) Run the Streamlit Web UI:
+python -m streamlit run src/app.py
+
+2) Run the Interactive Terminal CLI:
+python src/main.py --cli
+
+3) Run Automated Tests:
+python -m pytest

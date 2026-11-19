@@ -1,71 +1,54 @@
+# ==============================================================================
+# Global Git Exclusion Rules - Mini Helpful Projects
+# ==============================================================================
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
+**/__pycache__/
 *.py[cod]
+**/*.py[cod]
 *$py.class
+**/*$py.class
 
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# Virtual Environments
+# Virtual Environments (Root and all subprojects)
 .venv/
+**/.venv/
 venv/
+**/venv/
 ENV/
+**/ENV/
 env/
-env.bak/
-venv.bak/
+**/env/
 
 # Environment variables & secrets (CRITICAL: Never commit credentials)
 .env
+**/.env
 .env.*
+**/.env.*
 *.env
+**/*.env
 !.env.example
+!**/.env.example
 secrets.json
+**/secrets.json
 credentials.json
+**/credentials.json
 *.pem
+**/*.pem
 *.key
-
-# Data & CSV files (optional: ignore actual raw user datasets if sensitive)
-# data/*.csv
-# !data/sample.csv
+**/*.key
 
 # IDE / Editor folders
 .idea/
+**/.idea/
 .vscode/
-*.sublime-project
-*.sublime-workspace
+**/.vscode/
 
 # Testing & coverage
-.tox/
-.nox/
+.pytest_cache/
+**/.pytest_cache/
 .coverage
 .coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
-.hypothesis/
-.pytest_cache/
 
 # OS generated files
 .DS_Store
