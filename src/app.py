@@ -88,12 +88,23 @@ with st.sidebar:
 
     if provider == "OpenAI":
         env_key = get_openai_api_key()
-        api_key_input = st.text_input(
-            "OpenAI API Key",
-            value=env_key if env_key else "",
+        # NEVER pre-populate the input box with real keys from .env to avoid browser DOM exposure
+        custom_key = st.text_input(
+            "OpenAI API Key (Optional Override)",
+            value="",
             type="password",
-            help="Reads OPENAI_API_KEY from .env by default.",
+            placeholder="Loaded securely from .env" if env_key else "Enter your OpenAI key",
+            help="Your .env key is used automatically on the server. Enter a key here only if you wish to override it.",
         )
+        api_key_to_use = custom_key.strip() if custom_key and custom_key.strip() else env_key
+        
+        if env_key and not custom_key.strip():
+            st.success("OpenAI Key loaded securely from .env", icon="🔒")
+        elif custom_key.strip():
+            st.info("Using session key override", icon="🔑")
+        else:
+            st.warning("No OpenAI key detected in .env or input", icon="⚠️")
+
         model_choice = st.selectbox(
             "Model:",
             options=["gpt-4o-mini", "gpt-4o"],
@@ -101,22 +112,28 @@ with st.sidebar:
         )
     else:
         env_key = get_gemini_api_key()
-        api_key_input = st.text_input(
-            "Gemini API Key",
-            value=env_key if env_key else "",
+        # NEVER pre-populate the input box with real keys from .env to avoid browser DOM exposure
+        custom_key = st.text_input(
+            "Gemini API Key (Optional Override)",
+            value="",
             type="password",
-            help="Reads GEMINI_API_KEY from .env by default.",
+            placeholder="Loaded securely from .env" if env_key else "Enter your Gemini key",
+            help="Your .env key is used automatically on the server. Enter a key here only if you wish to override it.",
         )
+        api_key_to_use = custom_key.strip() if custom_key and custom_key.strip() else env_key
+
+        if env_key and not custom_key.strip():
+            st.success("Gemini Key loaded securely from .env", icon="🔒")
+        elif custom_key.strip():
+            st.info("Using session key override", icon="🔑")
+        else:
+            st.warning("No Gemini key detected in .env or input", icon="⚠️")
+
         model_choice = st.selectbox(
             "Model:",
             options=["gemini-1.5-flash", "gemini-2.0-flash-exp", "gemini-1.5-pro"],
             index=0,
         )
-
-    if api_key_input:
-        st.success(f"{provider} Key configured", icon="✅")
-    else:
-        st.warning(f"Please supply a {provider} API Key", icon="⚠️")
 
     st.divider()
 
@@ -218,7 +235,7 @@ if selected_prompt:
     user_query = selected_prompt
 
 if user_query:
-    if not api_key_input:
+    if not api_key_to_use:
         st.error(f"Please provide a {provider} API Key in the sidebar or `.env` to continue.")
     elif not loaded_dfs:
         st.error("Please load at least one CSV dataset before asking questions.")
@@ -233,7 +250,7 @@ if user_query:
                     df_list = list(loaded_dfs.values())
                     agent = create_faq_agent(
                         dataframes=df_list,
-                        api_key=api_key_input,
+                        api_key=api_key_to_use,
                         provider=provider.lower().replace("google ", ""),
                         model_name=model_choice,
                     )
