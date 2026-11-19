@@ -1,0 +1,51 @@
+﻿FAQ_ID,Category,Question,Answer
+INS001,General Insurance,What is insurance?,Insurance is a contract in which an insurer provides financial protection against specified risks in return for a premium.
+INS002,General Insurance,What is a premium?,A premium is the amount you pay to keep an insurance policy active for the agreed period of cover.
+INS003,General Insurance,What is a policy document?,"A policy document is the contract that describes the coverage, limits, exclusions, conditions, and responsibilities of the insurer and policyholder."
+INS004,General Insurance,Who is an insurer?,"An insurer is the company that issues the policy and provides benefits for covered events, subject to the policy terms."
+INS005,General Insurance,Who is a policyholder?,The policyholder is the person or entity that owns the insurance policy and is responsible for paying premiums.
+INS006,General Insurance,What is a sum insured?,"Sum insured is the maximum amount payable under an insurance policy for covered losses, subject to its terms and limits."
+INS007,General Insurance,What is a deductible?,A deductible is the amount you must pay yourself before the insurer pays the eligible balance of a claim.
+INS008,General Insurance,What is a policy exclusion?,"An exclusion is a situation, condition, or type of loss that the policy does not cover."
+INS009,General Insurance,How can I renew my policy?,"You can usually renew through the insurer's website, app, branch, or authorized intermediary before the policy expires."
+INS010,General Insurance,What happens if my policy expires?,Cover generally stops at expiry unless the policy is renewed or a specific grace-period provision applies. Check your policy wording.
+INS011,Motor Insurance,Is motor third-party insurance mandatory in India?,Third-party liability insurance is legally required for vehicles used on public roads in India. Confirm current requirements with the insurer or relevant authority.
+INS012,Motor Insurance,What is comprehensive car insurance?,"A comprehensive policy generally combines third-party liability cover with own-damage cover, subject to exclusions and conditions."
+INS013,Motor Insurance,What is third-party motor insurance?,"It covers the insured's legal liability for specified injury, death, or property damage caused to a third party, within policy terms."
+INS014,Motor Insurance,Does motor insurance cover damage to my own vehicle?,Own-vehicle damage is generally covered only if you have an applicable own-damage or comprehensive policy.
+INS015,Motor Insurance,What should I do immediately after an accident?,"Ensure everyone's safety, arrange medical help if needed, document the scene, inform the police where required, and notify your insurer promptly."
+INS016,Motor Insurance,How do I file a motor insurance claim?,"Notify your insurer, provide the policy and incident details, submit requested documents, and follow the survey and repair-approval process."
+INS017,Motor Insurance,Can I choose my own garage for repairs?,This depends on your policy and insurer's network and reimbursement rules. Confirm the process before authorizing repairs.
+INS018,Motor Insurance,What is a No Claim Bonus (NCB)?,"NCB is a renewal discount that may be earned for claim-free policy periods, subject to the insurer's rules and applicable regulations."
+INS019,Motor Insurance,Will I lose my NCB if I make a claim?,"A claim may reduce or remove your NCB at renewal, depending on the policy terms and any applicable protection add-on."
+INS020,Motor Insurance,What is a motor insurance add-on?,"An add-on is optional extra coverage, such as zero depreciation or roadside assistance, available for an additional premium."
+INS021,Motor Insurance,What is zero depreciation cover?,"This add-on may reduce depreciation deductions on eligible replaced parts when settling an own-damage claim, subject to conditions."
+INS022,Motor Insurance,Is personal belongings loss inside my car covered?,Personal belongings are not automatically covered by every motor policy. Check whether a specific add-on or separate policy applies.
+INS023,Motor Insurance,Can I transfer my motor insurance when I sell my vehicle?,The policy transfer process and timelines are governed by applicable rules and insurer procedures. Contact the insurer and complete the required transfer formalities.
+INS024,Health Insurance,What is health insurance?,"Health insurance helps pay eligible medical expenses, such as hospitalization, according to the policy's coverage, limits, and exclusions."
+INS025,Health Insurance,What is a waiting period in health insurance?,"A waiting period is a specified time during which certain illnesses, treatments, or pre-existing conditions are not covered."
+INS026,Health Insurance,What is a pre-existing disease?,"It generally refers to a medical condition that existed before the policy began, as defined in the policy and applicable regulations."
+INS027,Health Insurance,What is cashless hospitalization?,"Cashless hospitalization allows eligible treatment costs to be settled directly between the insurer or its administrator and a network hospital, subject to approval and policy terms."
+INS028,Health Insurance,What is reimbursement in health insurance?,"Under reimbursement, you pay the hospital bill and later submit a claim with supporting documents for eligible expenses."
+INS029,Health Insurance,How do I find a network hospital?,"Use the insurer's website or app, or contact customer support, to check the current network-hospital list for your location."
+INS030,Health Insurance,Does health insurance cover outpatient consultations?,Routine outpatient consultations are covered only if included in the policy or an applicable benefit or add-on.
+INS031,Health Insurance,Are maternity expenses covered?,"Maternity benefits may be available under selected policies, often with waiting periods, limits, and specific conditions."
+INS032,Health Insurance,Can I add family members to my health policy?,"Many policies allow eligible family members to be covered under an individual or family-floater arrangement, subject to underwriting and policy rules."
+INS033,Health Insurance,What is a room-rent limit?,A room-rent limit is the maximum eligible room charge specified by a policy. Related deductions may apply depending on the wording.
+INS034,Health Insurance,What documents are needed for a health claim?,"Common documents include the claim form, policy details, medical reports, prescriptions, discharge summary, itemized bills, and payment receipts. The insurer may request more."
+INS035,Health Insurance,Can I port my health insurance policy?,"Portability may allow you to move to another insurer while carrying eligible continuity benefits, subject to applicable rules, timelines, and acceptance."
+INS036,Life Insurance,What is life insurance?,"Life insurance provides a benefit to the nominee or beneficiary if a covered event occurs, as defined by the policy."
+INS037,Life Insurance,What is a term life insurance policy?,Term insurance provides life cover for a chosen period. It generally pays the sum assured if the insured dies during the covered term.
+INS038,Life Insurance,What is a nominee?,"A nominee is the person named to receive policy proceeds, subject to applicable law and policy procedures."
+INS039,Life Insurance,Can I change my life insurance nominee?,Most insurers allow nominee changes through a prescribed request process. Contact your insurer for the required form and documents.
+INS040,Life Insurance,What happens if I miss a life insurance premium?,"The policy may enter a grace period and could later lapse or become paid-up, depending on the product and policy terms."
+INS041,Life Insurance,What is a grace period?,"A grace period is the additional time allowed after a premium due date to make payment while retaining specified policy benefits, subject to terms."
+INS042,Life Insurance,How do beneficiaries make a life insurance claim?,"They should notify the insurer and submit the claim form, policy details, death certificate, identity documents, and any other requested records."
+INS043,Travel Insurance,What does travel insurance cover?,"Depending on the plan, it may cover emergency medical expenses, trip cancellation or interruption, baggage issues, and travel delays."
+INS044,Travel Insurance,Does travel insurance cover pre-existing medical conditions?,"Coverage varies by plan. Some policies exclude pre-existing conditions, while others may offer limited cover under specific conditions."
+INS045,Travel Insurance,What should I do if my baggage is delayed or lost?,"Report the issue to the airline or carrier, obtain a written report, keep receipts, and notify your travel insurer promptly."
+INS046,Travel Insurance,Does travel insurance cover trip cancellation?,"Some plans cover cancellation for listed reasons, subject to limits, exclusions, documentation, and purchase conditions."
+INS047,Claims,How can I check my claim status?,"Use the insurer's website or app, contact its claims helpline, or quote your claim reference number to customer support."
+INS048,Claims,Why might an insurance claim be rejected?,"A claim may be declined if the event is excluded, required disclosures were inaccurate, policy conditions were not met, or documents do not support the claim."
+INS049,Claims,Can I appeal a rejected insurance claim?,"Yes. Ask the insurer for the written reason, submit relevant supporting information through its grievance process, and use the applicable escalation or ombudsman route if unresolved."
+INS050,Customer Support,How do I raise a complaint against an insurer in India?,"First use the insurer's official grievance-redressal channel and keep the complaint reference. If unresolved, escalate through the applicable IRDAI grievance mechanism or Insurance Ombudsman process."

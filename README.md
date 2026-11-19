@@ -2,14 +2,18 @@
 
 A web application and agent tool that parses company CSV datasets (policies, FAQs, terms, SaaS docs) and answers user questions with strict grounding and zero hallucinations.
 
-Built according to the project requirements in [Projectrequirements.docx](file:///C:/Users/khunt/Desktop/PYTHON_IK/IK_projects_self/MiniHelloagent/Projectrequirements.docx).
+Built according to the project requirements in [Projectrequirements.docx](Projectrequirements.docx).
+
+> 📖 **Comprehensive Project Architecture & Deep Dive:**  
+> For an in-depth breakdown of business objectives, dataflow diagrams, engineering challenges solved, and technical specifications, see [summaryoftheproject.md](summaryoftheproject.md).
 
 ---
 
 ## 🔒 Security & Secrets Management
 - **Never commit `.env` or credential files** to Git.
-- The [.gitignore](file:///C:/Users/khunt/Desktop/PYTHON_IK/IK_projects_self/MiniHelloagent/.gitignore) strictly ignores `.env`, `.env.*`, `secrets.json`, and private keys.
-- Use [.env.example](file:///C:/Users/khunt/Desktop/PYTHON_IK/IK_projects_self/MiniHelloagent/.env.example) as the template for required environment variables.
+- The `.gitignore` strictly ignores `.env`, `.env.*`, `secrets.json`, and private keys.
+- Use `.env.example` as the template for required environment variables.
+- The web UI never renders or passes `.env` secret keys into browser DOM values.
 
 ---
 
@@ -21,7 +25,8 @@ MiniHelloagent/
 ├── .env.example                  # Public template for environment variables
 ├── .gitignore                    # Git exclusion rules
 ├── README.md                     # Project documentation & guide
-├── requirements.txt              # Project dependencies
+├── summaryoftheproject.md        # Comprehensive project summary & architecture report
+├── requirements.txt              # Project dependencies (pinned for Smart App Control)
 ├── data/                         # Pre-packaged business datasets
 │   ├── ecommerce_faqs.csv        # Store policies, warranties, returns
 │   ├── credit_card_terms.csv     # APRs, fees, terms & conditions
@@ -51,16 +56,27 @@ MiniHelloagent/
 
 ## 🚀 Quick Start
 
-### 1. Configure Credentials in `.env`
+### 1. Set Up Environment & Dependencies
 
-Edit [.env](file:///C:/Users/khunt/Desktop/PYTHON_IK/IK_projects_self/MiniHelloagent/.env):
-```ini
-OPENAI_API_KEY=your_openai_api_key_here
-# Or Google Gemini key as an alternative:
-# GEMINI_API_KEY=your_gemini_api_key_here
+```powershell
+# Create virtual environment (if not already created)
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# Install dependencies
+pip install -r requirements.txt
 ```
 
-### 2. Launch the Streamlit Web Application
+### 2. Configure Credentials in `.env`
+
+Edit `.env`:
+```ini
+GEMINI_API_KEY=your_gemini_api_key_here
+# Optional alternative provider:
+# OPENAI_API_KEY=your_openai_api_key_here
+```
+
+### 3. Launch the Streamlit Web Application
 
 To run Streamlit using the Python interpreter in your activated environment:
 ```powershell
@@ -68,13 +84,13 @@ python -m streamlit run src/app.py
 ```
 *(Alternatively, simply run `python src/main.py` which will launch the Streamlit server for you.)*
 
-### 3. Run in Interactive Terminal CLI Mode
+### 4. Run in Interactive Terminal CLI Mode
 
 ```powershell
 python src/main.py --cli
 ```
 
-### 4. Run Automated Tests
+### 5. Run Automated Tests
 
 ```powershell
 python -m pytest
@@ -85,5 +101,5 @@ python -m pytest
 ## 💡 Key Features
 - **Strict Grounding:** The agent answers strictly using the uploaded/pre-packaged CSV data. If an answer is not present, it responds: *"I could not find this information in the uploaded files."*
 - **Multi-Dataset Support:** Queries can span multiple tabular files simultaneously.
-- **Dual Provider Support:** Primary support for **OpenAI** (`gpt-4o-mini`) as required by project specifications, with alternative support for **Google Gemini** (`gemini-1.5-flash`).
+- **Dual Provider Support:** Seamless support for **Google Gemini** (`gemini-3.1-flash-lite`, default) and **OpenAI** (`gpt-4o-mini`).
 - **Interactive Web UI:** File uploader for custom CSVs, data preview tabs, one-click sample question buttons, and clean copyable answers.

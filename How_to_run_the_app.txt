@@ -1,0 +1,10 @@
+
+UI Version:-
+
+python -m streamlit run src/app.py
+
+CLI Version:-
+
+python src/main.py --cli
+
+
