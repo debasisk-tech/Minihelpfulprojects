@@ -1,18 +1,37 @@
 """Command-line interface & runner for Hello Agent."""
 import sys
-import subprocess
 from pathlib import Path
-from src.utils.config import get_openai_api_key, DEFAULT_MODEL_NAME
+
+# Ensure project root is in sys.path so 'src' can always be imported
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import subprocess
+from src.utils.config import (
+    get_openai_api_key,
+    get_gemini_api_key,
+    DEFAULT_OPENAI_MODEL,
+    DEFAULT_GEMINI_MODEL,
+)
 from src.tools.data_loader import load_default_datasets
 from src.agent.faq_agent import create_faq_agent, ask_faq_agent
 
 
 def run_cli_loop():
     """Run interactive terminal chat loop over pre-packaged CSV datasets."""
-    api_key = get_openai_api_key()
-    if not api_key:
-        print("ERROR: OPENAI_API_KEY is not set in .env. Please set it to proceed.")
+    # Check for available keys
+    openai_key = get_openai_api_key()
+    gemini_key = get_gemini_api_key()
+
+    if not openai_key and not gemini_key:
+        print("ERROR: Neither OPENAI_API_KEY nor GEMINI_API_KEY found in .env.")
+        print("Please configure at least one API key in .env.")
         sys.exit(1)
+
+    provider = "openai" if openai_key else "gemini"
+    api_key = openai_key if openai_key else gemini_key
+    model_name = DEFAULT_OPENAI_MODEL if provider == "openai" else DEFAULT_GEMINI_MODEL
 
     print("\nLoading pre-packaged datasets from data/...")
     datasets = load_default_datasets()
@@ -23,17 +42,22 @@ def run_cli_loop():
     for name, df in datasets.items():
         print(f" - Loaded '{name}' ({len(df)} rows)")
 
-    print(f"\nInitializing Hello Agent ({DEFAULT_MODEL_NAME})...")
-    agent = create_faq_agent(
-        dataframes=list(datasets.values()),
-        api_key=api_key,
-        model_name=DEFAULT_MODEL_NAME,
-        verbose=False,
-    )
+    print(f"\nInitializing Hello Agent (Provider: {provider.upper()}, Model: {model_name})...")
+    try:
+        agent = create_faq_agent(
+            dataframes=list(datasets.values()),
+            api_key=api_key,
+            provider=provider,
+            model_name=model_name,
+            verbose=False,
+        )
+    except Exception as exc:
+        print(f"ERROR: Failed to initialize agent: {exc}")
+        sys.exit(1)
 
-    print("\n" + "=" * 50)
+    print("\n" + "=" * 55)
     print("🤖 Hello Agent is ready! (Type 'exit' or 'q' to quit)")
-    print("=" * 50 + "\n")
+    print("=" * 55 + "\n")
 
     while True:
         try:
@@ -58,9 +82,9 @@ def main():
     else:
         app_path = Path(__file__).parent / "app.py"
         print(f"Starting Hello Agent Streamlit UI ({app_path})...")
-        print("To launch directly, run: streamlit run src/app.py")
+        print("To launch directly, run: python -m streamlit run src/app.py")
         print("To run terminal mode, run: python src/main.py --cli\n")
-        subprocess.run(["streamlit", "run", str(app_path)])
+        subprocess.run([sys.executable, "-m", "streamlit", "run", str(app_path)])
 
 
 if __name__ == "__main__":
