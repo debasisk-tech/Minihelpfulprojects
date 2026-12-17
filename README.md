@@ -9,7 +9,8 @@ A curated repository of standalone, practical mini-projects focused on AI agents
 | # | Project | Description | Tech Stack | Status |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | **[MiniHelloagent](MiniHelloagent/)** | Intelligent CSV FAQ assistant that parses multi-table business documentation and answers customer questions with strict grounding and zero hallucinations. | Streamlit, LangChain, Pandas, Gemini 3.1 Flash, OpenAI | ✅ Active |
-| 2 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
+| 2 | **[Bugtriage_and_testcasegenarator](Bugtriage_and_testcasegenarator/)** | Jira UI bug ingestion, ticket lookup by ID, AI-assisted bug triage, and structured QA test case generator. | Streamlit, Pandas, Jira REST API, Groq, Gemini | ✅ Active |
+| 3 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
 
 ---
 
@@ -31,6 +32,17 @@ Minihelpfulprojects/
 │   ├── Projectrequirements.docx  # Original assignment requirements
 │   ├── data/                     # Business policy & FAQ CSV datasets
 │   ├── src/                      # Streamlit UI & LangChain agent source
+│   └── tests/                    # Automated unit tests
+│
+├── Bugtriage_and_testcasegenarator/  # Project 2: Jira Bug Triage & Test Case Generator
+│   ├── .env                      # Local secret keys (ignored by Git)
+│   ├── .env.example              # Public template for Jira, Groq & Gemini credentials
+│   ├── .gitignore                # Subproject gitignore
+│   ├── README.md                 # Project documentation & setup
+│   ├── requirements.txt          # Python dependencies
+│   ├── How_to_run_the_app.txt    # Quick commands cheat-sheet
+│   ├── Data/                     # 200 UI bugs dataset (jira_ui_bugs_200.csv)
+│   ├── src/                      # Streamlit UI, Jira client/ingest & AI triage agent
 │   └── tests/                    # Automated unit tests
 │
 └── [Future Projects]/            # Future independent project folders

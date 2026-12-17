@@ -1,0 +1,22 @@
+# Core dependencies for Bugtriage_and_testcasegenarator
+streamlit>=1.30.0
+pandas>=2.0.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# LLM / Agent dependencies (Groq & Gemini)
+groq>=0.11.0
+google-genai>=1.0.0
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-groq>=0.2.0
+langchain-google-genai>=2.0.0
+
+# Pinned for Windows Smart App Control compatibility (Python 3.14)
+pydantic==2.14.3
+pydantic-core==2.50.4
+xxhash==4.0.2
+jiter==0.17.0
+
+# Testing
+pytest>=8.0.0

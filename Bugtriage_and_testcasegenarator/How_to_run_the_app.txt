@@ -1,0 +1,16 @@
+# Running Bugtriage_and_testcasegenarator
+
+From the repository root, first navigate into this project's folder:
+cd Bugtriage_and_testcasegenarator
+
+1) Ingest the 200 UI bugs CSV into Jira (once implemented):
+..\.venv\Scripts\python.exe -m src.jira.ingest --dry-run
+
+2) Run the Streamlit Web UI:
+..\.venv\Scripts\python.exe -m streamlit run src/app.py
+
+3) Run the Interactive Terminal CLI:
+..\.venv\Scripts\python.exe src/main.py --cli
+
+4) Run Automated Tests:
+..\.venv\Scripts\python.exe -m pytest
