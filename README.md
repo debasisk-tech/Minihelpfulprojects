@@ -10,7 +10,8 @@ A curated repository of standalone, practical mini-projects focused on AI agents
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | **[MiniHelloagent](MiniHelloagent/)** | Intelligent CSV FAQ assistant that parses multi-table business documentation and answers customer questions with strict grounding and zero hallucinations. | Streamlit, LangChain, Pandas, Gemini 3.1 Flash, OpenAI | ✅ Active |
 | 2 | **[Bugtriage_and_testcasegenarator](Bugtriage_and_testcasegenarator/)** | Jira UI bug ingestion, ticket lookup by ID, AI-assisted bug triage, and structured QA test case generator. | Streamlit, Pandas, Jira REST API, Groq, Gemini | ✅ Active |
-| 3 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
+| 3 | **[DeepevalDashboard](DeepevalDashboard/)** | Unified DeepEval 4.x framework and live dashboard (`:8203`) evaluating ShopSphere Chatbot (`:8201`) and RAG Explorer (`:8202`) across 25+ metrics. | FastAPI, DeepEval, Groq, Ollama, ChromaDB, Pytest | ✅ Active |
+| 4 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
 
 ---
 
@@ -43,6 +44,16 @@ Minihelpfulprojects/
 │   ├── How_to_run_the_app.txt    # Quick commands cheat-sheet
 │   ├── Data/                     # 200 UI bugs dataset (jira_ui_bugs_200.csv)
 │   ├── src/                      # Streamlit UI, Jira client/ingest & AI triage agent
+│   └── tests/                    # Automated unit tests
+│
+├── DeepevalDashboard/            # Project 3: DeepEval Evaluation Dashboard
+│   ├── .env.example              # Public template for LLM judge & Confident AI keys
+│   ├── .gitignore                # Subproject gitignore
+│   ├── README.md                 # Project documentation & setup
+│   ├── requirements.txt          # Python dependencies
+│   ├── How_to_run_the_app.txt    # Quick commands cheat-sheet
+│   ├── data/                     # Evaluation datasets & saved outputs
+│   ├── src/                      # Streamlit UI, evaluator & loader packages
 │   └── tests/                    # Automated unit tests
 │
 └── [Future Projects]/            # Future independent project folders

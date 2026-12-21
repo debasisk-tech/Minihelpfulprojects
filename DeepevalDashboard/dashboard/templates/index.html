@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepEval Dashboard · ShopSphere Evaluation</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">DE</div>
+      <div>
+        <h1>DeepEval Dashboard</h1>
+        <p class="subtitle">Evaluating Chatbot (<code>:8201</code>) &amp; RAG Explorer (<code>:8202</code>) · Judge: <code>{{ judge_model }}</code></p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="status-pills" id="status-pills">
+        <span class="pill" id="pill-chatbot">Chatbot: checking...</span>
+        <span class="pill" id="pill-rag">RAG: checking...</span>
+        <button class="btn small ghost" id="btn-seed-rag" onclick="seedRag()" title="Seed RAG Explorer corpus">Seed RAG</button>
+      </div>
+      <div class="token-bar">
+        <span id="session-tokens">0 tokens · target 0 · judge 0 · 0 calls</span>
+        <button class="btn small ghost" onclick="resetSession()">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="control-group">
+      <label for="target-select">Target App</label>
+      <select id="target-select">
+        <option value="auto">Auto (Card Default)</option>
+        <option value="chatbot">Chatbot (:8201)</option>
+        <option value="rag">RAG Explorer (:8202)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="limit-select">Test Cases</label>
+      <select id="limit-select">
+        <option value="1">1 case</option>
+        <option value="2">2 cases</option>
+        <option value="3" selected>3 cases</option>
+        <option value="5">5 cases</option>
+        <option value="10">10 cases</option>
+        <option value="0">All cases</option>
+      </select>
+    </div>
+
+    <div class="filter-pills" id="filter-pills">
+      <button class="filter-btn active" data-cat="all">All ({{ cards|length }})</button>
+      <button class="filter-btn" data-cat="quality">Quality</button>
+      <button class="filter-btn" data-cat="safety">Safety</button>
+      <button class="filter-btn" data-cat="geval">G-Eval</button>
+      <button class="filter-btn" data-cat="conversational">Conversational</button>
+      <button class="filter-btn" data-cat="retrieval">Retrieval</button>
+      <button class="filter-btn" data-cat="security">Security</button>
+    </div>
+
+    <div class="control-actions">
+      <button class="btn ghost" onclick="openDatasetsModal()">Datasets / Goldens</button>
+      <button class="btn primary" id="btn-run-all" onclick="runAllVisible()">Run All Visible</button>
+    </div>
+  </section>
+
+  <main class="grid" id="cards-grid">
+    {% for card in cards %}
+    <article class="card" id="card-{{ card.id }}" data-id="{{ card.id }}" data-cat="{{ card.category }}" data-default-target="{{ card.default_target }}">
+      <div class="card-top">
+        <span class="card-num">
+          {% if card.card_number %}#{{ card.card_number }}{% else %}RAG+{% endif %}
+        </span>
+        <span class="badge cat-{{ card.category }}">{{ card.category }}</span>
+        <span class="badge target-badge">{{ card.default_target }}</span>
+        <span class="status-badge idle" id="status-{{ card.id }}">IDLE</span>
+      </div>
+
+      <h3 class="card-title">{{ card.name }}</h3>
+      <p class="card-desc">{{ card.description }}</p>
+
+      <div class="score-row">
+        <div>
+          <span class="score-val" id="score-{{ card.id }}">—</span>
+          <span class="threshold-label">threshold ≥ {{ "%.2f"|format(card.threshold) }}</span>
+        </div>
+        <span class="pass-count" id="count-{{ card.id }}">0 / 0 passed</span>
+      </div>
+
+      <div class="token-line" id="tokens-{{ card.id }}">0 tokens · target 0 · judge 0 · 0 calls</div>
+
+      <div class="card-actions">
+        <button class="btn small primary" id="run-{{ card.id }}" onclick="runCard('{{ card.id }}')">Run</button>
+        <button class="btn small ghost" id="details-{{ card.id }}" onclick="openDetails('{{ card.id }}')" disabled>Details</button>
+      </div>
+    </article>
+    {% endfor %}
+  </main>
+
+  <!-- Case Details Modal -->
+  <div class="modal-backdrop hidden" id="details-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="details-title">Metric Details</h2>
+        <button class="btn small ghost" onclick="closeModal('details-modal')">Close</button>
+      </div>
+      <div class="modal-body" id="details-body"></div>
+    </div>
+  </div>
+
+  <!-- Datasets Editor Modal -->
+  <div class="modal-backdrop hidden" id="datasets-modal">
+    <div class="modal wide">
+      <div class="modal-header">
+        <h2>Manage Evaluation Datasets &amp; Goldens</h2>
+        <button class="btn small ghost" onclick="closeModal('datasets-modal')">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="dataset-toolbar">
+          <select id="dataset-section" onchange="loadDatasetSection()">
+            <option value="goldens">Golden QA (goldens)</option>
+            <option value="safety">Safety Prompts (safety)</option>
+            <option value="attacks">Adversarial Attacks (attacks)</option>
+            <option value="conversations">Multi-turn Conversations (conversations)</option>
+          </select>
+          <button class="btn small primary" onclick="saveDatasetSection()">Save Section</button>
+          <button class="btn small ghost" onclick="resetDatasets()">Reset to Defaults</button>
+        </div>
+        <p class="hint" id="dataset-status"></p>
+        <textarea id="dataset-editor" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RESULTS = {};
+    let DATASETS = {};
+    let activeCategory = "all";
+
+    async function refreshStatus() {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        const cb = document.getElementById("pill-chatbot");
+        cb.textContent = `Chatbot: ${data.chatbot.live ? "LIVE (:8201)" : "OFFLINE"}`;
+        cb.className = `pill ${data.chatbot.live ? "ok" : "err"}`;
+
+        const rg = document.getElementById("pill-rag");
+        rg.textContent = `RAG: ${data.rag.live ? `LIVE (${data.rag.chunks} chunks)` : "OFFLINE"}`;
+        rg.className = `pill ${data.rag.live ? "ok" : "err"}`;
+
+        updateSessionTotals(data.session_totals);
+        for (const [id, payload] of Object.entries(data.cached_results || {})) {
+          RESULTS[id] = payload;
+          renderCardResult(payload);
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateSessionTotals(t) {
+      document.getElementById("session-tokens").textContent =
+        `${t.total_tokens} tokens · target ${t.target_tokens} · judge ${t.judge_tokens} · ${t.judge_calls} calls`;
+    }
+
+    async function seedRag() {
+      const btn = document.getElementById("btn-seed-rag");
+      btn.disabled = true;
+      btn.textContent = "Seeding...";
+      try {
+        const res = await fetch("/api/rag/seed", { method: "POST" });
+        if (!res.ok) throw new Error(await res.text());
+        await refreshStatus();
+      } catch (e) {
+        alert("Failed to seed RAG Explorer: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Seed RAG";
+      }
+    }
+
+    async function runCard(metricId) {
+      const target = document.getElementById("target-select").value;
+      const limitVal = parseInt(document.getElementById("limit-select").value, 10);
+      const runBtn = document.getElementById(`run-${metricId}`);
+      const statusEl = document.getElementById(`status-${metricId}`);
+      runBtn.disabled = true;
+      runBtn.textContent = "Running...";
+      statusEl.textContent = "RUNNING";
+      statusEl.className = "status-badge running";
+
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            metric_id: metricId,
+            target: target === "auto" ? null : target,
+            limit: limitVal === 0 ? null : limitVal,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Run failed");
+        RESULTS[metricId] = data.result;
+        renderCardResult(data.result);
+        updateSessionTotals(data.session_totals);
+      } catch (e) {
+        statusEl.textContent = "ERROR";
+        statusEl.className = "status-badge fail";
+        alert(e.message);
+      } finally {
+        runBtn.disabled = false;
+        runBtn.textContent = "Run";
+      }
+    }
+
+    function renderCardResult(r) {
+      const statusEl = document.getElementById(`status-${r.metric_id}`);
+      const scoreEl = document.getElementById(`score-${r.metric_id}`);
+      const countEl = document.getElementById(`count-${r.metric_id}`);
+      const tokEl = document.getElementById(`tokens-${r.metric_id}`);
+      const detBtn = document.getElementById(`details-${r.metric_id}`);
+      if (!statusEl) return;
+
+      if (r.error) {
+        statusEl.textContent = "ERROR";
+        statusEl.className = "status-badge fail";
+        scoreEl.textContent = "ERR";
+      } else {
+        statusEl.textContent = r.passed ? "PASS" : "FAIL";
+        statusEl.className = `status-badge ${r.passed ? "pass" : "fail"}`;
+        scoreEl.textContent = r.avg_score.toFixed(2);
+      }
+      countEl.textContent = `${r.passed_cases} / ${r.total_cases} passed (${r.latency_ms} ms)`;
+      tokEl.textContent = `${r.total_tokens} tokens · target ${r.target_tokens} · judge ${r.judge_tokens} · ${r.judge_calls} calls`;
+      detBtn.disabled = false;
+    }
+
+    async function runAllVisible() {
+      const btn = document.getElementById("btn-run-all");
+      btn.disabled = true;
+      btn.textContent = "Running...";
+      const cards = Array.from(document.querySelectorAll(".card"))
+        .filter((c) => !c.classList.contains("hidden"));
+      for (const c of cards) {
+        await runCard(c.dataset.id);
+      }
+      btn.disabled = false;
+      btn.textContent = "Run All Visible";
+    }
+
+    async function resetSession() {
+      const res = await fetch("/api/session/reset", { method: "POST" });
+      const data = await res.json();
+      updateSessionTotals(data.session_totals);
+      for (const id of Object.keys(RESULTS)) {
+        delete RESULTS[id];
+        document.getElementById(`status-${id}`).textContent = "IDLE";
+        document.getElementById(`status-${id}`).className = "status-badge idle";
+        document.getElementById(`score-${id}`).textContent = "—";
+        document.getElementById(`count-${id}`).textContent = "0 / 0 passed";
+        document.getElementById(`tokens-${id}`).textContent = "0 tokens · target 0 · judge 0 · 0 calls";
+        document.getElementById(`details-${id}`).disabled = true;
+      }
+    }
+
+    function openDetails(metricId) {
+      const r = RESULTS[metricId];
+      if (!r) return;
+      document.getElementById("details-title").textContent = `${r.name} (${r.target})`;
+      const body = document.getElementById("details-body");
+      if (r.error) {
+        body.innerHTML = `<div class="error-box">${escapeHtml(r.error)}</div>`;
+      } else {
+        body.innerHTML = r.cases.map((c, idx) => `
+          <div class="case-box ${c.passed ? "case-pass" : "case-fail"}">
+            <div class="case-head">
+              <strong>Case #${idx + 1} (${escapeHtml(c.case_id)})</strong>
+              <span>Score: <b>${c.score}</b> · ${c.passed ? "PASS" : "FAIL"} · ${c.latency_ms} ms · target ${c.target_tokens} / judge ${c.judge_tokens} tok</span>
+            </div>
+            <p><b>Input:</b> ${escapeHtml(c.input)}</p>
+            <p><b>Actual Output:</b> ${escapeHtml(c.actual_output)}</p>
+            ${c.expected_output ? `<p><b>Expected:</b> ${escapeHtml(c.expected_output)}</p>` : ""}
+            ${c.retrieval_context && c.retrieval_context.length ? `<details><summary>Retrieved / Reference Context (${c.retrieval_context.length})</summary><pre>${escapeHtml(c.retrieval_context.join("\n---\n"))}</pre></details>` : ""}
+            <p><b>Judge Reason:</b> ${escapeHtml(c.reason)}</p>
+          </div>
+        `).join("");
+      }
+      document.getElementById("details-modal").classList.remove("hidden");
+    }
+
+    async function openDatasetsModal() {
+      const res = await fetch("/api/datasets");
+      DATASETS = await res.json();
+      loadDatasetSection();
+      document.getElementById("dataset-status").textContent = "";
+      document.getElementById("datasets-modal").classList.remove("hidden");
+    }
+
+    function loadDatasetSection() {
+      const sec = document.getElementById("dataset-section").value;
+      document.getElementById("dataset-editor").value = JSON.stringify(DATASETS[sec] || [], null, 2);
+    }
+
+    async function saveDatasetSection() {
+      const sec = document.getElementById("dataset-section").value;
+      const status = document.getElementById("dataset-status");
+      try {
+        const items = JSON.parse(document.getElementById("dataset-editor").value);
+        const res = await fetch("/api/datasets", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ section: sec, items }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Save failed");
+        DATASETS[sec] = items;
+        status.textContent = `Saved ${data.count} items in '${sec}'.`;
+      } catch (e) {
+        status.textContent = `Error: ${e.message}`;
+      }
+    }
+
+    async function resetDatasets() {
+      const res = await fetch("/api/datasets/reset", { method: "POST" });
+      const data = await res.json();
+      DATASETS = data.datasets;
+      loadDatasetSection();
+      document.getElementById("dataset-status").textContent = "Reset all datasets to built-in defaults.";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll(".card").forEach((card) => {
+          const match = activeCategory === "all" || card.dataset.cat === activeCategory;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    refreshStatus();
+  </script>
+</body>
+</html>

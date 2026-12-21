@@ -1,0 +1,24 @@
+# Running DeepevalDashboard
+
+From the repository root, navigate into this project's folder:
+cd DeepevalDashboard
+
+1) Copy .env.example to .env and set GROQ_API_KEY:
+copy .env.example .env
+
+2) Start the DeepEval Dashboard on port 8203:
+..\.venv\Scripts\python.exe -m uvicorn dashboard.app:app --port 8203 --env-file .env
+Open http://127.0.0.1:8203
+
+3) Run Smoke & Sanity Tests (apps up, live mode, seeded RAG, judge check):
+..\.venv\Scripts\python.exe -m pytest -m smoke -v
+
+4) Run Unit & Config Tests:
+..\.venv\Scripts\python.exe -m pytest tests/test_config.py -v
+
+5) Run DeepEval Suites by Marker or Folder:
+..\.venv\Scripts\python.exe -m pytest -m quality -v
+..\.venv\Scripts\python.exe -m pytest -m safety -v
+..\.venv\Scripts\python.exe -m pytest -m security -v
+..\.venv\Scripts\python.exe -m pytest tests/chatbot -v
+..\.venv\Scripts\python.exe -m pytest tests/rag -v

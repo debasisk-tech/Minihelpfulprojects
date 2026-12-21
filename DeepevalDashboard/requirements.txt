@@ -1,0 +1,13 @@
+# Core dependencies for DeepevalDashboard
+deepeval>=2.0.0
+streamlit>=1.30.0
+pandas>=2.0.0
+python-dotenv>=1.0.0
+
+# Pinned for Windows Smart App Control compatibility (Python 3.14)
+# Uncomment/adjust if conflicts arise when installing into the shared .venv:
+# pydantic==2.14.3
+# pydantic-core==2.50.4
+
+# Testing
+pytest>=8.0.0
