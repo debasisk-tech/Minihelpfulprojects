@@ -39,6 +39,7 @@ venv.bak/
 .env.*
 *.env
 !.env.example
+!.env.sample
 secrets.json
 credentials.json
 *.pem
