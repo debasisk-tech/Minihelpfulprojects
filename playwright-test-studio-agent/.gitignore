@@ -1,0 +1,23 @@
+# Environments & secrets
+.env
+*.env
+!.env.example
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated test reports & screenshots
+reports/
+test-results/
+playwright-report/
+blob-report/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
