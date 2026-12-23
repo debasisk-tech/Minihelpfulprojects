@@ -11,7 +11,8 @@ A curated repository of standalone, practical mini-projects focused on AI agents
 | 1 | **[MiniHelloagent](MiniHelloagent/)** | Intelligent CSV FAQ assistant that parses multi-table business documentation and answers customer questions with strict grounding and zero hallucinations. | Streamlit, LangChain, Pandas, Gemini 3.1 Flash, OpenAI | ✅ Active |
 | 2 | **[Bugtriage_and_testcasegenarator](Bugtriage_and_testcasegenarator/)** | Jira UI bug ingestion, ticket lookup by ID, AI-assisted bug triage, and structured QA test case generator. | Streamlit, Pandas, Jira REST API, Groq, Gemini | ✅ Active |
 | 3 | **[DeepevalDashboard](DeepevalDashboard/)** | Unified DeepEval 4.x framework and live dashboard (`:8203`) evaluating ShopSphere Chatbot (`:8201`) and RAG Explorer (`:8202`) across 25+ metrics. | FastAPI, DeepEval, Groq, Ollama, ChromaDB, Pytest | ✅ Active |
-| 4 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
+| 4 | **[ecommerce-bug-reporting-agent](ecommerce-bug-reporting-agent/)** | AI-powered e-commerce bug reporting agent with Jira Cloud REST API v3, ChromaDB + ONNX hybrid RAG, Groq `openai/gpt-oss-120b` triage, FastAPI, and Streamlit. | FastAPI, Streamlit, ChromaDB, LangChain, Groq, Jira REST API | ✅ Active |
+| 5 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
 
 ---
 

@@ -1,0 +1,16 @@
+# Running ecommerce-bug-reporting-agent
+
+From the repository root, navigate into this project's folder:
+cd ecommerce-bug-reporting-agent
+
+1) Start the FastAPI Backend (Terminal 1, port 8000):
+..\.venv\Scripts\python.exe -m uvicorn src.api.main:app --port 8000 --env-file .env
+
+2) Start the Streamlit Frontend (Terminal 2, port 8501):
+..\.venv\Scripts\python.exe -m streamlit run app.py
+
+3) Run Incremental RAG Ingestion (syncs Jira MYNTRASYN -> ChromaDB):
+..\.venv\Scripts\python.exe -m src.rag.ingestion_pipeline --verbose
+
+4) Run Automated Tests:
+..\.venv\Scripts\python.exe -m pytest -v
