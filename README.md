@@ -13,7 +13,8 @@ A curated repository of standalone, practical mini-projects focused on AI agents
 | 3 | **[DeepevalDashboard](DeepevalDashboard/)** | Unified DeepEval 4.x framework and live dashboard (`:8203`) evaluating ShopSphere Chatbot (`:8201`) and RAG Explorer (`:8202`) across 25+ metrics. | FastAPI, DeepEval, Groq, Ollama, ChromaDB, Pytest | ✅ Active |
 | 4 | **[ecommerce-bug-reporting-agent](ecommerce-bug-reporting-agent/)** | AI-powered e-commerce bug reporting agent with Jira Cloud REST API v3, ChromaDB + ONNX hybrid RAG, Groq `openai/gpt-oss-120b` triage, FastAPI, and Streamlit. | FastAPI, Streamlit, ChromaDB, LangChain, Groq, Jira REST API | ✅ Active |
 | 5 | **[playwright-test-studio-agent](playwright-test-studio-agent/)** | Interactive Playwright + Pytest Studio with 60 pass/fail/perf/flaky tests for TTACart, custom JQL filter, Groq AI NL→JQL & guarded run summaries, LangGraph conditional routing, headed execution, and screenshot HTML/JSON reports. | Playwright, Pytest, Streamlit, LangGraph, Groq, Python | ✅ Active |
-| 6 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
+| 6 | **[multisource-playwright-agent](multisource-playwright-agent/)** | AI-powered multi-source Playwright execution & reporting platform (Voice via Groq Whisper, Plain Text, Existing 15 Tests, and Parallel Jira Bugs/Tasks/Stories via LangChain Async) with headed/headless modes, AI summaries, SQLite history, and Mailtrap email delivery. | FastAPI, Streamlit, Playwright, LangChain, Groq, Jira REST API, SQLite | ✅ Active |
+| 7 | *More projects coming soon...* | Future micro-projects, intelligent workflows, and AI tools. | Python | 🚧 Planned |
 
 ---
 
